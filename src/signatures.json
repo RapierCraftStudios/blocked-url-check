@@ -1,0 +1,76 @@
+{
+  "$comment": "Vendored from packages/detect-vendor providers (offline classifier). strong_body and strong_headers classify at any status; challenge_body and challenge_headers only on 401/403/405/429/503 responses. All regexes are case-insensitive.",
+  "challenge_statuses": [401, 403, 405, 429, 503],
+  "vendors": [
+    {
+      "vendor": "cloudflare",
+      "strong_body": ["<title>\\s*just a moment", "cf_chl_opt", "<title>\\s*attention required!\\s*\\|\\s*cloudflare"],
+      "challenge_body": ["challenge-platform", "cf-turnstile", "checking your browser", "cloudflare ray id"],
+      "strong_headers": [{ "name": "cf-mitigated", "value": "challenge" }],
+      "challenge_headers": []
+    },
+    {
+      "vendor": "akamai",
+      "strong_body": [],
+      "challenge_body": ["reference\\s*#\\d+\\.[0-9a-f]+\\.\\d+\\.[0-9a-f]+", "akamai bot manager", "errors\\.edgesuite\\.net"],
+      "strong_headers": [],
+      "challenge_headers": [{ "name": "server", "value": "akamaighost" }]
+    },
+    {
+      "vendor": "datadome",
+      "strong_body": ["captcha-delivery\\.com", "dd_captcha"],
+      "challenge_body": ["js\\.datadome\\.co", "api-js\\.datadome\\.co"],
+      "strong_headers": [],
+      "challenge_headers": [{ "name": "x-datadome" }, { "name": "x-dd-b" }]
+    },
+    {
+      "vendor": "perimeterx",
+      "strong_body": ["px-captcha", "pxcaptchahold", "human-challenge"],
+      "challenge_body": ["client\\.perimeterx\\.net", "press\\s*(&|and)\\s*hold", "perimeterx"],
+      "strong_headers": [],
+      "challenge_headers": []
+    },
+    {
+      "vendor": "kasada",
+      "strong_body": [],
+      "challenge_body": ["cd\\.kasada\\.io", "kpsdk"],
+      "strong_headers": [],
+      "challenge_headers": [{ "name": "x-kpsdk-ct" }, { "name": "x-kpsdk-cd" }]
+    },
+    {
+      "vendor": "imperva",
+      "strong_body": ["pardon our interruption", "made us think you were a bot"],
+      "challenge_body": ["incapsula", "_incapsula_resource", "reese84"],
+      "strong_headers": [],
+      "challenge_headers": [{ "name": "x-iinfo" }]
+    },
+    {
+      "vendor": "f5",
+      "strong_body": ["the requested url was rejected\\.\\s*please consult with your administrator"],
+      "challenge_body": [],
+      "strong_headers": [],
+      "challenge_headers": []
+    },
+    {
+      "vendor": "aws-waf",
+      "strong_body": [],
+      "challenge_body": ["awswaf\\.com", "aws-waf-captcha"],
+      "strong_headers": [],
+      "challenge_headers": [{ "name": "x-amzn-waf-action", "value": "(challenge|captcha)" }]
+    },
+    {
+      "vendor": "google",
+      "strong_body": ["unusual traffic from your computer network"],
+      "challenge_body": [],
+      "strong_headers": [],
+      "challenge_headers": []
+    },
+    {
+      "vendor": "captcha",
+      "strong_body": [],
+      "challenge_body": ["g-recaptcha", "h-captcha", "hcaptcha\\.com/1/api"],
+      "strong_headers": [],
+      "challenge_headers": []
+    }
+  ]
+}

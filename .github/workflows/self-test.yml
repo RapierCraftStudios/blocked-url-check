@@ -1,0 +1,38 @@
+# Template for the public blocked-url-check repository: runs the action on its own README.
+name: self-test
+on:
+  push:
+    branches: [main]
+  pull_request:
+concurrency:
+  group: self-test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .blocked-url-check-cache.json
+          key: blocked-url-check-${{ github.run_id }}
+          restore-keys: blocked-url-check-
+      - uses: ./
+        with:
+          files: README.md
+          results-path: results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blocked-url-check-results
+          path: results.json
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test test/*.test.js

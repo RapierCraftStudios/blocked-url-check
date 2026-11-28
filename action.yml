@@ -1,0 +1,65 @@
+name: Blocked URL Check
+description: Check that linked URLs are reachable, and tell dead links apart from links that only answer with a bot challenge.
+author: RapierCraft Studios
+branding:
+  icon: link
+  color: blue
+inputs:
+  files:
+    description: Newline-separated globs of Markdown or HTML files to extract links from (for example `**/*.md`).
+    required: false
+    default: ''
+  urls:
+    description: Newline-separated URLs to check in addition to links found in `files`.
+    required: false
+    default: ''
+  ignore-file:
+    description: Path to an ignore file. One URL prefix per line; `*` is a wildcard; `re:` starts a regular expression; `#` starts a comment.
+    required: false
+    default: .blocked-url-check-ignore
+  fail-on-blocked:
+    description: Also fail the job when a link answers with a challenge or WAF response.
+    required: false
+    default: 'false'
+  concurrency-per-host:
+    description: Maximum simultaneous requests to a single host.
+    required: false
+    default: '1'
+  host-delay-ms:
+    description: Minimum delay between requests to the same host, in milliseconds.
+    required: false
+    default: '1000'
+  retries:
+    description: Retries for network errors, 5xx and 429 responses before a link is reported.
+    required: false
+    default: '2'
+  timeout-ms:
+    description: Per-request timeout in milliseconds.
+    required: false
+    default: '15000'
+  cache-path:
+    description: Result cache file. Persist it between runs with actions/cache.
+    required: false
+    default: .blocked-url-check-cache.json
+  cache-ttl-hours:
+    description: How long a cached result is reused.
+    required: false
+    default: '168'
+  results-path:
+    description: Where the JSON results are written. Upload it with actions/upload-artifact.
+    required: false
+    default: blocked-url-check-results.json
+outputs:
+  ok:
+    description: Number of links with status ok.
+  dead:
+    description: Number of dead links.
+  blocked:
+    description: Number of blocked links.
+  redirected:
+    description: Number of redirected links.
+  results-path:
+    description: Path of the JSON results file.
+runs:
+  using: node20
+  main: src/index.js

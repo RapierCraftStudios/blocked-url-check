@@ -1,0 +1,13 @@
+{
+  "name": "blocked-url-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action that tells dead links apart from reachable but bot-blocked links",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": { "status": 200, "headers": { "content-type": "text/html" }, "body": "<html><title>Docs</title><p>Mentions cloudflare and akamai in prose.</p></html>" },
+  "notFound": { "status": 404, "headers": {}, "body": "Not found" },
+  "gone": { "status": 410, "headers": {}, "body": "Gone" },
+  "serverError": { "status": 503, "headers": {}, "body": "Service Unavailable" },
+  "cloudflare": { "status": 403, "headers": { "server": "cloudflare", "cf-mitigated": "challenge" }, "body": "<title>Just a moment...</title><script>window._cf_chl_opt={}</script>" },
+  "cloudflareJs": { "status": 200, "headers": {}, "body": "<html><head><title>Just a moment...</title></head></html>" },
+  "akamai": { "status": 403, "headers": { "server": "AkamaiGHost" }, "body": "<h1>Access Denied</h1>Reference #18.2d351ab8.1557333295.a4e16ab" },
+  "datadome": { "status": 403, "headers": { "x-datadome": "protected" }, "body": "<script src=\"https://ct.captcha-delivery.com/c.js\"></script>" },
+  "perimeterx": { "status": 403, "headers": {}, "body": "<div id=\"px-captcha\"></div>" },
+  "kasada": { "status": 429, "headers": { "x-kpsdk-ct": "abc" }, "body": "" },
+  "imperva": { "status": 200, "headers": {}, "body": "<h1>Pardon Our Interruption</h1>" },
+  "awsWaf": { "status": 405, "headers": { "x-amzn-waf-action": "captcha" }, "body": "" },
+  "plain403": { "status": 403, "headers": {}, "body": "Forbidden" },
+  "plain429": { "status": 429, "headers": { "retry-after": "1" }, "body": "Too many requests" },
+  "cloudflarePassive": { "status": 200, "headers": { "cf-ray": "1" }, "body": "<script src=\"/cdn-cgi/challenge-platform/scripts/jsd/main.js\"></script><h1>Real page</h1>" }
+}
